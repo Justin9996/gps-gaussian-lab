@@ -1,0 +1,39 @@
+# 上游第三方代码与工具
+gaussian-splatting/
+software/
+
+# 数据集与重建产物
+processed_data/
+processed_datatrain/
+calib_scene/
+calib_scene_resized/
+calib_frame0/
+calib_multi/
+calib_two/
+colmap_ws/
+colmap_ws_resized/
+output/
+runs/
+experiments/
+
+# 模型权重
+*.pth
+*.ckpt
+
+# 安装包
+*.run
+*.deb
+*.exe
+Miniconda3-*.sh
+cuda-repo-*
+
+# 压缩包
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.vs/

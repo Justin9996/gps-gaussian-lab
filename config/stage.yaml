@@ -1,0 +1,35 @@
+name: 'gps_plus'
+
+lr: 0.0002
+wdecay: 1e-5
+batch_size: 1
+num_steps: 100000
+
+dataset:
+  source_id: [0, 1]
+  train_novel_id: [2, 3, 4, 5]
+  val_novel_id: [2, 3]
+  use_hr_img: False
+  use_depth_init: True
+  use_local_data: True
+  inverse_depth_init: 0.3  # 2026-09 定值: 修复 flow_init 尺度 bug(L221)后, 官方默认 0.3 复验最优(端点 PSNR 18.1-18.5dB, 原 0.67=10.9dB); 新场景先估最大景深后扫 0.25/0.3/0.35
+                           # 换新拍摄/重新标定后按经验重估: 扫 0.25/0.1/0.05 三档比较单帧锐度, 或按该次场景最大景深倒数估算
+  local_data_root: './processed_data'
+  train_data_root: './processed_data/train'
+  val_data_root: './processed_data/val'
+
+raft:
+  mixed_precision: False
+  train_iters: 3
+  val_iters: 3
+  encoder_dims: [32, 48, 96]  
+  hidden_dims: [96, 96, 96]  
+
+gsnet:
+  encoder_dims: [32, 48, 96]
+  decoder_dims: [48, 64, 96]
+  parm_head_dim: 32
+
+record:
+  loss_freq: 3000
+  eval_freq: 3000
