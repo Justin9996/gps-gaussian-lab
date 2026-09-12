@@ -15,13 +15,18 @@
 > **来源声明**：本项目基于清华大学与哈尔滨工业大学发表的 **GPS-Gaussian+** 工作：
 > - 论文：[GPS-Gaussian+: Generalizable Pixel-Wise 3D Gaussian Splatting for Real-Time Human-Scene Rendering from Sparse Views](https://arxiv.org/pdf/2411.11363)
 >
-> 上游代码与其原始 README 未纳入本仓库。本仓库仅包含**本人在此基础上进行的工作**。
+> 上游项目的原始 README 未纳入本仓库。但**本仓库保留了复现所需的目录结构**，其中以下目录/文件**源自上游项目**：
+> `core/`、`lib/`、`gaussian_renderer/`、`config/`、`data_process/step_0rect.py`、`data_process/step_1.py`
+>
+> 为避免歧义，下方逐项说明**本人新增或修改的部分**。
 
 本人的工作：
 
 - 完成从环境搭建、数据准备到训练与推理的完整复现，跑通全流程
-- 构建数据预处理管线（视角矫正、新视角处理），适配自采数据
-- 编写 40+ 个诊断与调试脚本，用于定位重建质量、相机标定、深度一致性问题
+- `data_process/step_0rect_custom.py`、`step_1_custom.py` — 在上游脚本基础上适配自采数据
+- `scripts/` — 自写的诊断与调试脚本（重建质量排查、相机标定检查、时序稳定性分析等）
+- 根目录 `_*.py` 系列脚本 — 用于定位重建质量、相机标定、深度一致性问题的调试工具
+- `USAGE.md` — 自撰的四相机使用指南
 - （在此补充：你在原方法基础上做了哪些具体改动、对比了什么、得到了什么结论）
 
 ## 技术栈
