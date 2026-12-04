@@ -6,7 +6,7 @@
 
 ## 背景与问题
 
-传统三维重建（如 NeRF、原始 3D Gaussian Splatting）通常需要几十到上百张视角图像，并且每个场景都要重新训练数小时。在真实应用中——比如远程会议、体育转播、虚拟直播——你往往只有**几台相机**，而且需要**实时**输出。
+传统三维重建（如 NeRF、原始 3D Gaussian Splatting）通常需要几十到上百张视角图像，并且每个场景都要重新训练数小时。在真实应用中——比如抗震救灾、体育转播、文物3D重建——往往只有**几台相机**，而且需要**快速**输出。
 
 前馈式（feed-forward）方法试图解决这个问题：用一个大模型学会“从稀疏视角直接推理出三维表示”，从而免去逐场景优化。
 
@@ -18,7 +18,7 @@
 > 上游项目的原始 README 未纳入本仓库。但**本仓库保留了复现所需的目录结构**，其中以下目录/文件**源自上游项目**：
 > `core/`、`lib/`、`gaussian_renderer/`、`config/`、`data_process/step_0rect.py`、`data_process/step_1.py`
 >
-> 为避免歧义，下方逐项说明**本人新增或修改的部分**。
+> 下方说明**本人新增或修改的部分**。
 
 本人的工作：
 
@@ -29,7 +29,10 @@
 - `USAGE.md` — 自撰的四相机使用指南
 - 定位并修复了导致「全幅模糊」的参数缩放问题：`run_interpolation.py` 需传入缩放后的 `Tf_x`，修复后端点 PSNR 由 10.9 dB 提升至 18.1–18.5 dB
 
-## 技术栈
+## 流程图、技术栈
+
+<img width="1600" height="1120" alt="系统总体结构与处理流程_预览" src="https://github.com/user-attachments/assets/3c45c49e-bb32-43a5-afa9-0b3ca9af9fee" />
+
 
 `Python` `PyTorch` `CUDA` `COLMAP` `3D Gaussian Splatting` `diff-gaussian-rasterization`
 
@@ -43,19 +46,13 @@
 | 修复 `Tf_x` 缩放问题 + `inverse_depth_init = 0.3` | **18.1 – 18.5 dB** |
 | `inverse_depth_init = 0.35` | 17.9 dB |
 
-修复后达到官方示例 18.0 dB 的同水平；边缘能量指标由 17 提升至 213。
+修复后达到 18.0 dB 的水平；边缘能量指标由 17 提升至 213。
 
-## 如何运行
 
-```bash
-conda env create --file environment.yml
-conda activate gps_plus
-# 数据准备与预处理
-python data_process/step_0rect.py
-python data_process/step_1.py
-# 训练
-python train.py
-```
+
+https://github.com/user-attachments/assets/2acb7a15-30be-43cb-9ef3-7c56357cb190
+
+
 
 ## 参考与致谢
 
