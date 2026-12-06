@@ -1,5 +1,3 @@
-<img width="2100" height="840" alt="对比_03_08_15_静帧" src="https://github.com/user-attachments/assets/f909190d-48ff-417f-889f-63441dab1249" /># gps-gaussian-lab
-
 > 稀疏视角下的实时人体三维重建实验。把少量视角的输入重建为可自由视角渲染的实时三维场景。
 >
 > **大学生创新训练计划 省级**（本人为主要负责人）
