@@ -1,4 +1,4 @@
-# gps-gaussian-lab
+<img width="2100" height="840" alt="对比_03_08_15_静帧" src="https://github.com/user-attachments/assets/f909190d-48ff-417f-889f-63441dab1249" /># gps-gaussian-lab
 
 > 稀疏视角下的实时人体三维重建实验。把少量视角的输入重建为可自由视角渲染的实时三维场景。
 >
@@ -49,8 +49,15 @@
 
 
 
+https://github.com/user-attachments/assets/8ca40d23-e05f-488e-aebd-edf497ac6d77
+
+
+
 https://github.com/user-attachments/assets/2acb7a15-30be-43cb-9ef3-7c56357cb190
 
+
+上面两个视频展示了项目初期到结项的优化成果，下图展示了项目关键节点生成视频的截取帧各项数据的对比
+<img width="2100" height="840" alt="对比_03_08_15_静帧" src="https://github.com/user-attachments/assets/ab4e7e94-be55-4b12-b903-950b59ec5644" />
 
 
 ## 参考与致谢
